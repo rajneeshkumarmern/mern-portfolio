@@ -1,0 +1,145 @@
+import React, { useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+
+const Contact = () => {
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
+  const [status, setStatus] = useState("");
+const [loading, setLoading] = useState(false);
+
+  // Handle input change
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  // Submit form to backend
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const data = await res.json();
+      alert(data.message);
+
+      // reset form
+      setFormData({
+        name: "",
+        email: "",
+        message: ""
+      });
+
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong");
+    }
+  };
+
+  return (
+    <section id="contact" className="py-20 bg-gray-100 text-center">
+
+      <h2 className="text-3xl font-bold mb-6">Contact</h2>
+
+      {/* Contact Form */}
+      <form
+        onSubmit={handleSubmit}
+        className="max-w-md mx-auto flex flex-col gap-4"
+      >
+
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          value={formData.name}
+          onChange={handleChange}
+          className="p-2 border rounded"
+          required
+        />
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Your Email"
+          value={formData.email}
+          onChange={handleChange}
+          className="p-2 border rounded"
+          required
+        />
+
+        <textarea
+          name="message"
+          placeholder="Your Message"
+          value={formData.message}
+          onChange={handleChange}
+          className="p-2 border rounded"
+          rows="4"
+          required
+        />
+
+        <button
+          type="submit"
+          className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+        >
+          Send Message
+        </button>
+
+      </form>
+
+      {/* Contact Links */}
+      <div className="mt-8 space-y-3">
+
+        <p className="flex justify-center items-center gap-2">
+          <MdEmail size={20} />
+          <a
+            href="mailto:rajneeshkumar.mern@gmail.com"
+            className="text-blue-600 underline hover:text-blue-800"
+          >
+            rajneeshkumar.mern@gmail.com
+          </a>
+        </p>
+
+        <p className="flex justify-center items-center gap-2">
+          <FaGithub size={20} />
+          <a
+            href="https://github.com/rajneeshkumarmern"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 underline hover:text-blue-800"
+          >
+            github.com/rajneeshkumarmern
+          </a>
+        </p>
+
+        <p className="flex justify-center items-center gap-2">
+          <FaLinkedin size={20} />
+          <a
+            href="https://www.linkedin.com/in/rajneeshkumarmern/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 underline hover:text-blue-800"
+          >
+            linkedin.com/in/rajneeshkumarmern
+          </a>
+        </p>
+
+      </div>
+
+    </section>
+  );
+};
+
+export default Contact;
