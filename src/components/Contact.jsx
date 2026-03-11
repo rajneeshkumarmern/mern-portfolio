@@ -25,8 +25,7 @@ const [loading, setLoading] = useState(false);
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/api/contact", {
-        method: "POST",
+const res = await fetch("https://mern-portfolio.onrender.com/api/contact", {        method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
