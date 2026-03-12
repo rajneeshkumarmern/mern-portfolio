@@ -9,8 +9,9 @@ const Contact = () => {
     email: "",
     message: ""
   });
+
   const [status, setStatus] = useState("");
-const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   // Handle input change
   const handleChange = (e) => {
@@ -20,32 +21,48 @@ const [loading, setLoading] = useState(false);
     });
   };
 
-  // Submit form to backend
+  // Submit form
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setLoading(true);
+    setStatus("");
+
     try {
-const res = await fetch("https://mern-portfolio.onrender.com/api/contact", {        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
+
+      const res = await fetch(
+        "https://mern-portfolio-dwmq.onrender.com/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
 
       const data = await res.json();
-      alert(data.message);
 
-      // reset form
-      setFormData({
-        name: "",
-        email: "",
-        message: ""
-      });
+      if (res.ok) {
+
+        setStatus("Message sent successfully!");
+
+        setFormData({
+          name: "",
+          email: "",
+          message: ""
+        });
+
+      } else {
+        setStatus(data.error || "Something went wrong");
+      }
 
     } catch (error) {
       console.error(error);
-      alert("Something went wrong");
+      setStatus("Server error. Please try again.");
     }
+
+    setLoading(false);
   };
 
   return (
@@ -92,9 +109,17 @@ const res = await fetch("https://mern-portfolio.onrender.com/api/contact", {    
         <button
           type="submit"
           className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+          disabled={loading}
         >
-          Send Message
+          {loading ? "Sending..." : "Send Message"}
         </button>
+
+        {/* Status Message */}
+        {status && (
+          <p className="text-green-600 font-medium">
+            {status}
+          </p>
+        )}
 
       </form>
 
